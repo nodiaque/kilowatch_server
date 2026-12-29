@@ -1,42 +1,29 @@
-# Windrose in docker for Unraid
-This docker is made from copying server data from windroseserver docker (/home/ue_user/app/) into /serverdata. Until Windrose push the linux server into steamCMD, there's no other way to get it
+# Kilowatch Server in docker for Unraid
+This allow unraid to host the Kilowatch server, a community package for Nemesis / HMG-API (https://github.com/zpoon/gen5w-kilowatch)
+
 
 **Configuration:** 
-You must wait for the game to be fully initialize once, then shutdown the server to modify the config file.
-NEVER MODIFY WHILE THE CONTAINER IS RUNNING.
-
-There is 2 configuration file.
-
-ServerDescription. (partial)
-```json
-{
-		"IsPasswordProtected": true,
-		"Password": "yourpassword",
-		"UseDirectConnection": true,
-		"DirectConnectionServerPort": 7777,
-  }
-}
-```
-
-To edit World configuration and settings, you edit the file WorldDescription.json. This file will be under a random named folder like R5/Saved/SaveProfiles/Default/RocksDB/<game version>/Worlds/<world document id>/WorldDescription.json
-Reference: https://steamcommunity.com/sharedfiles/filedetails/?id=3706337486 
+Everything is configured from environment file. If you want to enable HTTPS through reverse proxy, read official instruction at:
+(https://github.com/zpoon/gen5w-kilowatch/blob/main/server/README.md)
 
 
 ## Env params
-| Name | Value | Example |
+| Name | Description | Default |
 | --- | --- | --- |
+| KW_PORT | The port it listen to | 8080 |
+| KW_DB | Data location | /data/kilowatch.db |
+| KW_SECURE | Enable HTTPS only (1) | 0 (Disable) |
 | UID | User Identifier | 99 |
 | GID | Group Identifier | 100 |
 
 
 ## Run example
 ```
-docker run --name Windrose -d \
+docker run --name Kilowatch_Server -d \
 	--env 'UID=99' \
 	--env 'GID=100' \
-	--volume /path/to/savefile:/serverdata/R5/Saved \
-	--volume /path/to/ServerDescription.json: /serverdata/R5/ServerDescription.json \
-	nodiaque/windrose
+	--volume /path/to/data:/data \
+	nodiaque/kilowatch_server
 ```
 
 This Docker was mainly edited for better use with Unraid, if you don't use Unraid you should definitely try it!
