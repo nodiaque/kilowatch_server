@@ -20,6 +20,7 @@ https://github.com/zpoon/gen5w-kilowatch/blob/main/server/README.md
 ## Run example
 ```
 docker run --name Kilowatch_Server -d \
+	-p 8080:8080/tcp \
 	--env 'UID=99' \
 	--env 'GID=100' \
 	--volume /path/to/data:/data \
