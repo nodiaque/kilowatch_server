@@ -12,7 +12,7 @@ VOLUME /data
 EXPOSE $KW_PORT
 RUN useradd --create-home --uid $UID --gid $GID $USER && mkdir /data && chown $USER /data
 USER kilowatch
-ADD --chmod=777 https://raw.githubusercontent.com/zpoon/gen5w-kilowatch/refs/heads/main/server/kilowatch_cloud.py /app/kilowatch_cloud.py
+ADD --chmod=755 https://raw.githubusercontent.com/zpoon/gen5w-kilowatch/refs/heads/main/server/kilowatch_cloud.py /app/kilowatch_cloud.py
 
 HEALTHCHECK --interval=60s CMD python3 -c "import urllib.request;urllib.request.urlopen('http://127.0.0.1:$KW_PORT/healthz')"
 CMD ["python3", "/app/kilowatch_cloud.py"]
