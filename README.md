@@ -4,7 +4,7 @@ This allow unraid to host the Kilowatch server, a community package for Nemesis 
 
 **Configuration:** 
 Everything is configured from environment file. If you want to enable HTTPS through reverse proxy, read official instruction at:
-(https://github.com/zpoon/gen5w-kilowatch/blob/main/server/README.md)
+https://github.com/zpoon/gen5w-kilowatch/blob/main/server/README.md
 
 
 ## Env params
@@ -29,4 +29,5 @@ docker run --name Kilowatch_Server -d \
 This Docker was mainly edited for better use with Unraid, if you don't use Unraid you should definitely try it!
 
 
-### Support Thread: https://forums.unraid.net/topic/151809-support-nodiaque-gameserver-docker
+### Support Thread for unraid template: https://forums.unraid.net/topic/151809-support-nodiaque-gameserver-docker
+### Support for Kilowatch Server itself: https://github.com/zpoon/gen5w-kilowatch
