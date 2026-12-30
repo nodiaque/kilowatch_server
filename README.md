@@ -12,7 +12,6 @@ https://github.com/zpoon/gen5w-kilowatch/blob/main/server/README.md
 | --- | --- | --- |
 | KW_PORT | The port it listen to | 8080 |
 | KW_DB | Database location | /data/kilowatch.db |
-| KW_SECURE | Enable HTTPS only (1) | 0 (Disable) |
 
 
 ## Run example
