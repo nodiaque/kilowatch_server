@@ -3,7 +3,7 @@ This allow unraid to host the Kilowatch server, a community package for Nemesis 
 
 
 **Configuration:** 
-Everything is configured from environment file. If you want to enable HTTPS through reverse proxy, read official instruction at:
+Everything is configured from environment file. If you want to enable HTTPS without reverse proxy, read official instruction at:
 https://github.com/zpoon/gen5w-kilowatch/blob/main/server/README.md
 
 
